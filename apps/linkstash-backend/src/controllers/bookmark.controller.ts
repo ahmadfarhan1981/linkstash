@@ -60,12 +60,7 @@ export class BookmarkController {
   ): Promise<Object> {
     const builder = new FilterBuilder(filter).impose({userId: currentUserProfile[securityId]});
     const resultFilter = builder.build();
-    const allResultFilter: Filter<Bookmark> = JSON.parse(JSON.stringify(resultFilter));
-    if (allResultFilter.limit) delete allResultFilter.limit;
-    if (allResultFilter.offset) delete allResultFilter.offset;
-    if (allResultFilter.skip) delete allResultFilter.skip;
-
-    const all = await this.bookmarkRepository.find(allResultFilter);
+    const count = await this.bookmarkRepository.count(resultFilter.where);
     const data = await this.bookmarkRepository.find(resultFilter);
     //TODO getting archive count might be expensive
     const addArchiveCountToBookmark = async (bookmark: Bookmark) => {
@@ -73,7 +68,7 @@ export class BookmarkController {
     };
     await Promise.all(data.map(addArchiveCountToBookmark));
     const returnValue = {
-      countAll: all.length,
+      countAll: count.count,
       data: data,
     };
     return returnValue;
