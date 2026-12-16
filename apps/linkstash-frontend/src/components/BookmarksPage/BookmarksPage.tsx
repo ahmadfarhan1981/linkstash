@@ -106,7 +106,7 @@ export function BookmarksPage() {
               tags2={simpleTags}
             />
             <div>
-              <Pager maxPages={maxPage} />
+                {maxPage != 1 && <Pager totalPages={maxPage} />}
             </div>
             <div className={" grid grid-cols-1"}>
               {/*<div className={""}>*/}
@@ -121,7 +121,7 @@ export function BookmarksPage() {
               {/*</div>*/}
             </div>
             <div>
-              <Pager maxPages={maxPage} />
+              {maxPage != 1 && <Pager totalPages={maxPage} />}
             </div>
           </div>
           <div className="relative">
