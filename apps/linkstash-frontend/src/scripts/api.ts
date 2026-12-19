@@ -24,7 +24,7 @@ export async function makeApiCall(
     method: options.method,
     url: url,
     data: options.body ? options.body : EMPTY_BODY,
-    timeout: options.timeout ? options.timeout : DEFAULT_TIMEOUT_IN_MILISECONDS,
+    timeout: options.timeout ?? DEFAULT_TIMEOUT_IN_MILISECONDS,
     headers: {
       ...DEFAULT_HEADERS,
       ...options.headers,
